@@ -9,7 +9,7 @@ import { useOwner } from "@/pages/owner/OwnerLayout";
 const TYPES = ["individual", "proprietorship", "partnership", "private_limited", "public_limited", "llp", "trust", "society", "not_yet_registered"];
 const LABEL = { draft: "Not submitted", submitted: "Submitted to Razorpay", under_review: "Under review by Razorpay", needs_clarification: "Razorpay needs more information", activated: "Active", suspended: "Suspended" };
 const EMPTY = { legal_business_name: "", business_type: "proprietorship", contact_name: "", email: "", phone: "", category: "others", subcategory: "others",
-  street1: "", street2: "", city: "Navsari", state: "Gujarat", postal_code: "", business_pan: "", gst: "", stakeholder_name: "", stakeholder_pan: "",
+  street1: "", street2: "", city: "", state: "", postal_code: "", business_pan: "", gst: "", stakeholder_name: "", stakeholder_pan: "",
   account_number: "", ifsc_code: "", beneficiary_name: "", tnc_accepted: false };
 const FIELDS = [
   { key: "legal_business_name", label: "Legal business name", placeholder: "e.g. Urban Sports Ground", minLength: 3, maxLength: 100 },

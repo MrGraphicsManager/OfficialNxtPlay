@@ -7,10 +7,10 @@ import { useAuth, homeFor } from "@/lib/auth";
 import { api, errMsg } from "@/lib/api";
 
 const Shell = ({ title, children, badge }) => (
-  <div className="min-h-[80vh] grid place-items-center px-4 py-12">
-    <div className="w-full max-w-md surface p-6 sm:p-8 fade-up">
+  <div className="min-h-[80vh] grid place-items-center px-4 py-14">
+    <div className="w-full max-w-md surface p-7 sm:p-9 fade-up border-white/15 rounded-2xl">
       {badge && <PixelBadge>{badge}</PixelBadge>}
-      <h1 className="headline text-5xl mt-4 mb-6">{title}</h1>
+      <h1 className="headline text-4xl sm:text-5xl mt-4 mb-6 text-white">{title}</h1>
       {children}
     </div>
   </div>
@@ -45,11 +45,11 @@ export function Login() {
       <form onSubmit={submit} className="space-y-4" data-testid="login-form">
         <Field label="Email"><input className="field" type="email" required value={f.email} onChange={bind("email")} data-testid="login-email-input" /></Field>
         <Field label="Password"><input className="field" type="password" required value={f.password} onChange={bind("password")} data-testid="login-password-input" /></Field>
-        <Button className="w-full h-11 font-bold" disabled={busy} data-testid="login-submit-btn">{busy ? "Signing in…" : "Login"}</Button>
+        <Button className="w-full h-11 rounded-full font-semibold" disabled={busy} data-testid="login-submit-btn">{busy ? "Signing in…" : "Login"}</Button>
       </form>
       <div className="flex justify-between text-sm mt-5 text-muted-foreground">
-        <Link to="/forgot-password" className="hover:text-white" data-testid="login-forgot-link">Forgot password?</Link>
-        <Link to="/signup" className="text-secondary hover:underline" data-testid="login-signup-link">Create account</Link>
+        <Link to="/forgot-password" className="hover:text-white transition-colors" data-testid="login-forgot-link">Forgot password?</Link>
+        <Link to="/signup" className="text-primary hover:underline font-medium" data-testid="login-signup-link">Create account</Link>
       </div>
       <p className="text-xs text-muted-foreground mt-6">Venue owners: use the login provided by NXTPLAY.</p>
     </Shell>
@@ -122,10 +122,10 @@ export function Signup() {
             <Field label="Password" hint="Min 8 characters"><input className="field" type="password" required minLength={8} value={f.password} onChange={bind("password")} data-testid="signup-password-input" /></Field>
             <Field label="Age"><input className="field" type="number" required min={5} max={100} value={f.age} onChange={bind("age")} data-testid="signup-age-input" /></Field>
           </div>
-          <Button className="w-full h-11 font-bold" disabled={busy} data-testid="signup-submit-btn">{busy ? "Creating…" : "Create account"}</Button>
+          <Button className="w-full h-11 rounded-full font-semibold" disabled={busy} data-testid="signup-submit-btn">{busy ? "Creating…" : "Create account"}</Button>
         </form>
       )}
-      <p className="text-sm mt-5 text-muted-foreground">Already have an account? <Link to="/login" className="text-secondary hover:underline">Login</Link></p>
+      <p className="text-sm mt-5 text-muted-foreground">Already have an account? <Link to="/login" className="text-primary hover:underline font-medium">Login</Link></p>
     </Shell>
   );
 }

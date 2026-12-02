@@ -56,33 +56,33 @@ export default function CheckoutDialog({ open, onClose, selection, paymentsEnabl
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-md bg-card" data-testid="checkout-dialog">
-        <DialogHeader><DialogTitle className="headline text-3xl">Checkout</DialogTitle></DialogHeader>
+      <DialogContent className="max-w-md bg-card border-white/15 rounded-2xl" data-testid="checkout-dialog">
+        <DialogHeader><DialogTitle className="headline text-3xl text-white">Checkout</DialogTitle></DialogHeader>
         {!quote ? <p className="text-muted-foreground text-sm">Calculating…</p> : (
           <div className="space-y-4 text-sm">
-            <div className="rounded-lg bg-background p-4 space-y-1.5">
-              <p className="font-display font-bold text-xl uppercase">{quote.venue_name}</p>
+            <div className="rounded-xl border border-white/10 bg-[#0b0b0b] p-4 space-y-1.5">
+              <p className="font-display font-bold text-xl text-white">{quote.venue_name}</p>
               <p className="text-muted-foreground">{quote.court_name} · {quote.sport_name}</p>
-              <p>{fmtDate(quote.date)} · {hmTo12(quote.start_time)} – {hmTo12(quote.end_time)} ({duration(quote.end_min - quote.start_min)})</p>
+              <p className="text-white/90">{fmtDate(quote.date)} · {hmTo12(quote.start_time)} – {hmTo12(quote.end_time)} ({duration(quote.end_min - quote.start_min)})</p>
             </div>
             <div className="flex gap-2">
               <input className="field uppercase" placeholder="Coupon code" value={coupon} data-testid="checkout-coupon-input" onChange={(e) => setCoupon(e.target.value)} />
-              <Button variant="outline" data-testid="checkout-apply-coupon-btn" disabled={!coupon} onClick={() => fetchQuote(coupon.trim())}>Apply</Button>
+              <Button variant="outline" className="rounded-lg border-white/15" data-testid="checkout-apply-coupon-btn" disabled={!coupon} onClick={() => fetchQuote(coupon.trim())}>Apply</Button>
             </div>
             <div className="space-y-1.5">
               <Row l={`Slots (${quote.slot_starts.length} × ${inr(quote.unit_price)})`} r={inr(quote.gross_amount)} />
               {quote.discount > 0 && <Row l={`Coupon ${quote.coupon_code}`} r={`− ${inr(quote.discount)}`} testId="checkout-discount" />}
-              <div className="border-t border-border pt-2"><Row l={<b>Total payable</b>} r={<b className="font-display text-2xl">{inr(quote.final_amount)}</b>} testId="checkout-total" /></div>
+              <div className="border-t border-white/10 pt-2.5"><Row l={<b className="text-white">Total payable</b>} r={<b className="font-display text-2xl text-white">{inr(quote.final_amount)}</b>} testId="checkout-total" /></div>
             </div>
-            <div className="rounded-lg border border-border p-3 text-xs text-muted-foreground" data-testid="checkout-cancellation-policy">
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5 text-xs text-muted-foreground leading-relaxed" data-testid="checkout-cancellation-policy">
               <b className="text-white">Cancellation policy:</b> Free cancellation up to 24 hours before start time with a full refund to your original payment method. Within 24 hours, bookings cannot be cancelled.
             </div>
-            <label className="flex items-start gap-2 text-xs cursor-pointer">
+            <label className="flex items-start gap-2.5 text-xs cursor-pointer text-white/85">
               <Checkbox checked={agree} onCheckedChange={(v) => setAgree(!!v)} data-testid="checkout-agree-checkbox" />
               <span>I agree to the cancellation policy and venue rules.</span>
             </label>
             {!paymentsEnabled && <p className="text-amber-300 text-xs" data-testid="checkout-payments-disabled">Online payments are being set up. Please check back soon.</p>}
-            <Button className="w-full h-12 font-bold" disabled={!agree || busy || !paymentsEnabled} onClick={pay} data-testid="checkout-pay-btn">
+            <Button className="w-full h-12 rounded-full font-semibold" disabled={!agree || busy || !paymentsEnabled} onClick={pay} data-testid="checkout-pay-btn">
               {busy ? "Processing…" : `Pay ${inr(quote.final_amount)}`}
             </Button>
           </div>
@@ -92,4 +92,4 @@ export default function CheckoutDialog({ open, onClose, selection, paymentsEnabl
   );
 }
 
-const Row = ({ l, r, testId }) => <div className="flex justify-between gap-3" data-testid={testId}><span className="text-muted-foreground">{l}</span><span>{r}</span></div>;
+const Row = ({ l, r, testId }) => <div className="flex justify-between gap-3" data-testid={testId}><span className="text-muted-foreground">{l}</span><span className="text-white">{r}</span></div>;

@@ -57,8 +57,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        display: ['"Barlow Condensed"', 'sans-serif'],
-        pixel: ['"Silkscreen"', 'monospace'],
+        display: ['"Space Grotesk"', '"Manrope"', 'sans-serif'],
+        pixel: ['"JetBrains Mono"', 'monospace'],
+        mono: ['"JetBrains Mono"', 'monospace'],
         body: ['"Manrope"', 'sans-serif'],
       },
       keyframes: {

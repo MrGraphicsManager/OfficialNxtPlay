@@ -5,9 +5,9 @@ const PAGES = {
   "/about": {
     title: "About NXTPLAY",
     body: [
-      "NXTPLAY is a sports venue booking platform launching in Navsari, Gujarat. Players find venues, see live slot availability and book instantly.",
-      "Venue owners run their own venue on NXTPLAY — timings, courts, prices, walk-ins and QR check-ins — through a monthly subscription. NXTPLAY charges 0% commission on bookings.",
-      "We start with Box Cricket and Pickleball, with more sports and cities coming soon.",
+      "NXTPLAY is India's sports venue booking network. Players discover active turfs and courts, check live slot availability, and book instantly.",
+      "Venue owners run their own venue on NXTPLAY — timings, courts, prices, walk-ins, and QR check-ins — through a monthly subscription. NXTPLAY charges 0% commission on bookings.",
+      "We're starting with Box Cricket and Pickleball and actively expanding across cities in India.",
     ],
   },
   "/contact": {
